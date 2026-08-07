@@ -80,7 +80,6 @@ class OpcPackage:
                     continue
                 visited.append(part)
                 yield part
-                new_source = part
                 for part in walk_parts(new_source, visited):
                     yield part
 
