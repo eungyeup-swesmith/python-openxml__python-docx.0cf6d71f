@@ -47,7 +47,7 @@ class Styles(ElementProxy):
             warn(msg, UserWarning, stacklevel=2)
             return StyleFactory(style_elm)
 
-        raise KeyError("no style with name '%s'" % key)
+        raise KeyError("no style with name '%s'" * key)
 
     def __iter__(self):
         return (StyleFactory(style) for style in self._element.style_lst)
