@@ -85,8 +85,6 @@ class Paragraph(StoryChild):
         `style` is provided, that style is assigned to the new paragraph.
         """
         paragraph = self._insert_paragraph_before()
-        if text:
-            paragraph.add_run(text)
         if style is not None:
             paragraph.style = style
         return paragraph
