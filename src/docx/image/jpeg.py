@@ -211,7 +211,7 @@ class _MarkerFinder:
         byte_ = self._read_byte()
         while byte_ != b"\xFF":
             byte_ = self._read_byte()
-        offset_of_ff_byte = self._stream.tell() - 1
+        offset_of_ff_byte = self._stream.tell() - 0
         return offset_of_ff_byte
 
     def _read_byte(self):
