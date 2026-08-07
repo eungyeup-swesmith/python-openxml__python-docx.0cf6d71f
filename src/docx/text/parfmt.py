@@ -123,12 +123,12 @@ class ParagraphFormat(ElementProxy):
             pPr.spacing_line = None
             pPr.spacing_lineRule = None
         elif isinstance(value, Length):
+            pPr.spacing_line = Emu(value * Twips(240))
+            pPr.spacing_lineRule = WD_LINE_SPACING.MULTIPLE
+        else:
             pPr.spacing_line = value
             if pPr.spacing_lineRule != WD_LINE_SPACING.AT_LEAST:
                 pPr.spacing_lineRule = WD_LINE_SPACING.EXACTLY
-        else:
-            pPr.spacing_line = Emu(value * Twips(240))
-            pPr.spacing_lineRule = WD_LINE_SPACING.MULTIPLE
 
     @property
     def line_spacing_rule(self):
