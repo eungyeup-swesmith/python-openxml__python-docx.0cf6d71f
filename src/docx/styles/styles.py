@@ -12,7 +12,7 @@ from docx.styles.latent import LatentStyles
 from docx.styles.style import BaseStyle, StyleFactory
 
 
-class Styles(ElementProxy):
+class Styles():
     """Provides access to the styles defined in a document.
 
     Accessed using the :attr:`.Document.styles` property. Supports ``len()``, iteration,
