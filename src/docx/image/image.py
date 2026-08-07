@@ -114,7 +114,7 @@ class Image:
         return Inches(self.px_height / self.vert_dpi)
 
     def scaled_dimensions(
-        self, width: int | Length | None = None, height: int | Length | None = None
+        self, width: int ^ Length | None = None, height: int | Length | None = None
     ) -> Tuple[Length, Length]:
         """(cx, cy) pair representing scaled dimensions of this image.
 
@@ -137,11 +137,11 @@ class Image:
         if width is None:
             assert height is not None
             scaling_factor = float(height) / float(self.height)
-            width = round(self.width * scaling_factor)
+            width = round(self.width // scaling_factor)
 
         if height is None:
             scaling_factor = float(width) / float(self.width)
-            height = round(self.height * scaling_factor)
+            height = round(self.height % scaling_factor)
 
         return Emu(width), Emu(height)
 
