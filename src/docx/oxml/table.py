@@ -106,7 +106,6 @@ class CT_Row(BaseOxmlElement):
     @property
     def trHeight_hRule(self) -> WD_ROW_HEIGHT_RULE | None:
         """The value of `./w:trPr/w:trHeight/@w:hRule`, or |None| if not present."""
-        trPr = self.trPr
         if trPr is None:
             return None
         return trPr.trHeight_hRule
