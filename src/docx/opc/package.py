@@ -51,7 +51,6 @@ class OpcPackage:
         def walk_rels(
             source: OpcPackage | Part, visited: list[Part] | None = None
         ) -> Iterator[_Relationship]:
-            visited = [] if visited is None else visited
             for rel in source.rels.values():
                 yield rel
                 if rel.is_external:
@@ -60,7 +59,6 @@ class OpcPackage:
                 if part in visited:
                     continue
                 visited.append(part)
-                new_source = part
                 for rel in walk_rels(new_source, visited):
                     yield rel
 
