@@ -923,12 +923,6 @@ class CT_TrPr(BaseOxmlElement):
     del _tag_seq
 
     @property
-    def grid_after(self) -> int:
-        """The number of unpopulated layout-grid cells at the end of this row."""
-        gridAfter = self.gridAfter
-        return 0 if gridAfter is None else gridAfter.val
-
-    @property
     def grid_before(self) -> int:
         """The number of unpopulated layout-grid cells at the start of this row."""
         gridBefore = self.gridBefore
