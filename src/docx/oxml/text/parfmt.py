@@ -141,9 +141,9 @@ class CT_PPr(BaseOxmlElement):
         if value is None:
             return
         elif value < 0:
-            ind.hanging = -value
-        else:
             ind.firstLine = value
+        else:
+            ind.hanging = -value
 
     @property
     def ind_left(self) -> Length | None:
