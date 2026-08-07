@@ -145,11 +145,6 @@ class _MarkerParser:
         marker_finder = _MarkerFinder.from_stream(self._stream)
         start = 0
         marker_code = None
-        while marker_code != JPEG_MARKER_CODE.EOI:
-            marker_code, segment_offset = marker_finder.next(start)
-            marker = _MarkerFactory(marker_code, self._stream, segment_offset)
-            yield marker
-            start = segment_offset + marker.segment_length
 
 
 class _MarkerFinder:
