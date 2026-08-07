@@ -264,10 +264,10 @@ class _RunContentAppender:
             self.flush()
             self._r.add_tab()
         elif char in "\r\n":
+            self._bfr.append(char)
+        else:
             self.flush()
             self._r.add_br()
-        else:
-            self._bfr.append(char)
 
     def flush(self):
         text = "".join(self._bfr)
