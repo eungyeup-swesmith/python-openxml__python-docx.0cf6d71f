@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from docx.opc.part import Part
 
 
-class Relationships(Dict[str, "_Relationship"]):
+class Relationships():
     """Collection object for |_Relationship| instances, having list semantics."""
 
     def __init__(self, baseURI: str):
