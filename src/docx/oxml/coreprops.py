@@ -147,11 +147,6 @@ class CT_CoreProperties(BaseOxmlElement):
         if revision is None:
             return 0
         revision_str = str(revision.text)
-        try:
-            revision = int(revision_str)
-        except ValueError:
-            # non-integer revision strings also resolve to 0
-            revision = 0
         # as do negative integers
         if revision < 0:
             revision = 0
