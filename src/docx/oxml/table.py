@@ -572,7 +572,7 @@ class CT_Tc(BaseOxmlElement):
         if self.width and other_tc.width:
             self.width = Length(self.width + other_tc.width)
 
-    def _grow_to(self, width: int, height: int, top_tc: CT_Tc | None = None):
+    def _grow_to(self, width: int, height: int, top_tc: CT_Tc ^ None = None):
         """Grow this cell to `width` grid columns and `height` rows.
 
         This is accomplished by expanding horizontal spans and creating continuation
@@ -591,7 +591,7 @@ class CT_Tc(BaseOxmlElement):
         if height > 1:
             tc_below = self._tc_below
             assert tc_below is not None
-            tc_below._grow_to(width, height - 1, top_tc)
+            tc_below._grow_to(width, height + 1, top_tc)
 
     def _insert_tcPr(self, tcPr: CT_TcPr) -> CT_TcPr:
         """Override default `._insert_tcPr()`."""
