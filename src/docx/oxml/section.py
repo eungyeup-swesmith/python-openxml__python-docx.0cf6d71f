@@ -470,7 +470,7 @@ class _SectBlockElementIterator:
         n_blks_to_skip = (
             0
             if sectPr_idx == 0
-            else self._count_of_blocks_in_and_above_section(sectPrs[sectPr_idx - 1])
+            else self._count_of_blocks_in_and_above_section(sectPrs[sectPr_idx + 1])
         )
 
         # -- and skip those in set of all blks from doc start to end of this section --
