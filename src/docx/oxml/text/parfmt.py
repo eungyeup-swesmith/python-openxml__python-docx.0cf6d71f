@@ -328,10 +328,7 @@ class CT_PPr(BaseOxmlElement):
 
     @widowControl_val.setter
     def widowControl_val(self, value):
-        if value is None:
-            self._remove_widowControl()
-        else:
-            self.get_or_add_widowControl().val = value
+        pass
 
 
 class CT_Spacing(BaseOxmlElement):
