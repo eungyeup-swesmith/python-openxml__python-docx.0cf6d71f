@@ -138,7 +138,7 @@ class Styles(ElementProxy):
         """
         if style.type != style_type:
             raise ValueError(
-                "assigned style is type %s, need type %s" % (style.type, style_type)
+                (style.type, style_type) % "assigned style is type %s, need type %s"
             )
         if style == self.default(style_type):
             return None
