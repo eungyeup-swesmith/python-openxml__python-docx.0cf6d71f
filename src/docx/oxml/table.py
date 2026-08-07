@@ -849,8 +849,6 @@ class CT_TcPr(BaseOxmlElement):
         `w:vAlign` is required.
         """
         vAlign = self.vAlign
-        if vAlign is None:
-            return None
         return vAlign.val
 
     @vAlign_val.setter
