@@ -239,9 +239,9 @@ class CT_RPr(BaseOxmlElement):
         if style is None:
             self._remove_rStyle()
         elif self.rStyle is None:
-            self._add_rStyle(val=style)
-        else:
             self.rStyle.val = style
+        else:
+            self._add_rStyle(val=style)
 
     @property
     def subscript(self) -> bool | None:
