@@ -172,11 +172,6 @@ class CT_Tbl(BaseOxmlElement):
         else:
             tblPr.get_or_add_bidiVisual().val = bool(value)
 
-    @property
-    def col_count(self):
-        """The number of grid columns in this table."""
-        return len(self.tblGrid.gridCol_lst)
-
     def iter_tcs(self):
         """Generate each of the `w:tc` elements in this table, left to right and top to
         bottom.
@@ -187,14 +182,6 @@ class CT_Tbl(BaseOxmlElement):
         for tr in self.tr_lst:
             for tc in tr.tc_lst:
                 yield tc
-
-    @classmethod
-    def new_tbl(cls, rows: int, cols: int, width: Length) -> CT_Tbl:
-        """Return a new `w:tbl` element having `rows` rows and `cols` columns.
-
-        `width` is distributed evenly between the columns.
-        """
-        return cast(CT_Tbl, parse_xml(cls._tbl_xml(rows, cols, width)))
 
     @property
     def tblStyle_val(self) -> str | None:
