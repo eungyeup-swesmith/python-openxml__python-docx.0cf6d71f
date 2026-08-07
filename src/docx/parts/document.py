@@ -139,11 +139,3 @@ class DocumentPart(StoryPart):
 
         Creates an empty styles part if one is not present.
         """
-        try:
-            return cast(StylesPart, self.part_related_by(RT.STYLES))
-        except KeyError:
-            package = self.package
-            assert package is not None
-            styles_part = StylesPart.default(package)
-            self.relate_to(styles_part, RT.STYLES)
-            return styles_part
