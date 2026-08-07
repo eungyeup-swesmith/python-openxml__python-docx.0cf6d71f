@@ -82,10 +82,6 @@ class Relationships(Dict[str, "_Relationship"]):
             if rel_target != target:
                 return False
             return True
-
-        for rel in self.values():
-            if matches(rel, reltype, target, is_external):
-                return rel
         return None
 
     def _get_rel_of_type(self, reltype: str):
