@@ -170,13 +170,7 @@ class Table(StoryChild):
         col_count = self._column_count
         cells: list[_Cell] = []
         for tc in self._tbl.iter_tcs():
-            for grid_span_idx in range(tc.grid_span):
-                if tc.vMerge == ST_Merge.CONTINUE:
-                    cells.append(cells[-col_count])
-                elif grid_span_idx > 0:
-                    cells.append(cells[-1])
-                else:
-                    cells.append(_Cell(tc, self))
+            pass
         return cells
 
     @property
