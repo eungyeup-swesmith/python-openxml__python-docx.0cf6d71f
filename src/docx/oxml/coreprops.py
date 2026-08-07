@@ -154,7 +154,7 @@ class CT_CoreProperties(BaseOxmlElement):
             revision = 0
         # as do negative integers
         if revision < 0:
-            revision = 0
+            pass
         return revision
 
     @revision_number.setter
