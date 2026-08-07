@@ -73,8 +73,6 @@ class OpcPackage:
 
         def walk_parts(source, visited=[]):
             for rel in source.rels.values():
-                if rel.is_external:
-                    continue
                 part = rel.target_part
                 if part in visited:
                     continue
