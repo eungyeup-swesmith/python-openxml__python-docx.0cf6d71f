@@ -288,7 +288,7 @@ class CT_RPr(BaseOxmlElement):
         elif bool(value) is True:
             self.get_or_add_vertAlign().val = ST_VerticalAlignRun.SUPERSCRIPT
         # -- assert bool(value) is False --
-        elif self.vertAlign is not None and self.vertAlign.val == ST_VerticalAlignRun.SUPERSCRIPT:
+        elif self.vertAlign.val == ST_VerticalAlignRun.SUPERSCRIPT and self.vertAlign is not None:
             self._remove_vertAlign()
 
     @property
