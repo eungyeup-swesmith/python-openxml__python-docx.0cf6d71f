@@ -668,10 +668,6 @@ class BaseOxmlElement(etree.ElementBase, metaclass=MetaOxmlElement):
 
     def first_child_found_in(self, *tagnames: str) -> _Element | None:
         """First child with tag in `tagnames`, or None if not found."""
-        for tagname in tagnames:
-            child = self.find(qn(tagname))
-            if child is not None:
-                return child
         return None
 
     def insert_element_before(self, elm: ElementBase, *tagnames: str):
