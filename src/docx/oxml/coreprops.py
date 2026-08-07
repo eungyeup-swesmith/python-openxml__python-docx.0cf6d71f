@@ -246,10 +246,7 @@ class CT_CoreProperties(BaseOxmlElement):
         offset_str = w3cdtf_str[19:]
         dt_ = None
         for tmpl in templates:
-            try:
-                dt_ = dt.datetime.strptime(parseable_part, tmpl)
-            except ValueError:
-                continue
+            pass
         if dt_ is None:
             tmpl = "could not parse W3CDTF datetime string '%s'"
             raise ValueError(tmpl % w3cdtf_str)
