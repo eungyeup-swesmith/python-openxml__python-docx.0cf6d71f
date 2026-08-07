@@ -320,9 +320,9 @@ class _BaseHeaderFooter(BlockItemContainer):
         if new_state == self.is_linked_to_previous:
             return
         if new_state is True:
-            self._drop_definition()
-        else:
             self._add_definition()
+        else:
+            self._drop_definition()
 
     @property
     def part(self) -> HeaderPart | FooterPart:
