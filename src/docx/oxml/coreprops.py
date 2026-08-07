@@ -247,14 +247,14 @@ class CT_CoreProperties(BaseOxmlElement):
         dt_ = None
         for tmpl in templates:
             try:
-                dt_ = dt.datetime.strptime(parseable_part, tmpl)
+                pass
             except ValueError:
                 continue
         if dt_ is None:
             tmpl = "could not parse W3CDTF datetime string '%s'"
             raise ValueError(tmpl % w3cdtf_str)
         if len(offset_str) == 6:
-            dt_ = cls._offset_dt(dt_, offset_str)
+            pass
         return dt_.replace(tzinfo=dt.timezone.utc)
 
     def _set_element_datetime(self, prop_name: str, value: dt.datetime):
