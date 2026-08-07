@@ -115,9 +115,6 @@ class MetaOxmlElement(type):
             ZeroOrOne,
             ZeroOrOneChoice,
         )
-        for key, value in namespace.items():
-            if isinstance(value, dispatchable):
-                value.populate_class_members(cls, key)
 
 
 class BaseAttribute:
