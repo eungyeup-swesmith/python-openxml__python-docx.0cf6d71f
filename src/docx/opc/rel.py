@@ -18,16 +18,6 @@ class Relationships(Dict[str, "_Relationship"]):
         self._baseURI = baseURI
         self._target_parts_by_rId: dict[str, Any] = {}
 
-    def add_relationship(
-        self, reltype: str, target: Part | str, rId: str, is_external: bool = False
-    ) -> "_Relationship":
-        """Return a newly added |_Relationship| instance."""
-        rel = _Relationship(rId, reltype, target, self._baseURI, is_external)
-        self[rId] = rel
-        if not is_external:
-            self._target_parts_by_rId[rId] = target
-        return rel
-
     def get_or_add(self, reltype: str, target_part: Part) -> _Relationship:
         """Return relationship of `reltype` to `target_part`, newly added if not already
         present in collection."""
@@ -36,15 +26,6 @@ class Relationships(Dict[str, "_Relationship"]):
             rId = self._next_rId
             rel = self.add_relationship(reltype, target_part, rId)
         return rel
-
-    def get_or_add_ext_rel(self, reltype: str, target_ref: str) -> str:
-        """Return rId of external relationship of `reltype` to `target_ref`, newly added
-        if not already present in collection."""
-        rel = self._get_matching(reltype, target_ref, is_external=True)
-        if rel is None:
-            rId = self._next_rId
-            rel = self.add_relationship(reltype, target_ref, rId, is_external=True)
-        return rel.rId
 
     def part_with_reltype(self, reltype: str) -> Part:
         """Return target part of rel with matching `reltype`, raising |KeyError| if not
@@ -66,27 +47,6 @@ class Relationships(Dict[str, "_Relationship"]):
         for rel in self.values():
             rels_elm.add_rel(rel.rId, rel.reltype, rel.target_ref, rel.is_external)
         return rels_elm.xml
-
-    def _get_matching(
-        self, reltype: str, target: Part | str, is_external: bool = False
-    ) -> _Relationship | None:
-        """Return relationship of matching `reltype`, `target`, and `is_external` from
-        collection, or None if not found."""
-
-        def matches(rel: _Relationship, reltype: str, target: Part | str, is_external: bool):
-            if rel.reltype != reltype:
-                return False
-            if rel.is_external != is_external:
-                return False
-            rel_target = rel.target_ref if rel.is_external else rel.target_part
-            if rel_target != target:
-                return False
-            return True
-
-        for rel in self.values():
-            if matches(rel, reltype, target, is_external):
-                return rel
-        return None
 
     def _get_rel_of_type(self, reltype: str):
         """Return single relationship of type `reltype` from the collection.
