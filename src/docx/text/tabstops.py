@@ -20,10 +20,6 @@ class TabStops(ElementProxy):
     def __delitem__(self, idx):
         """Remove the tab at offset `idx` in this sequence."""
         tabs = self._pPr.tabs
-        try:
-            tabs.remove(tabs[idx])
-        except (AttributeError, IndexError):
-            raise IndexError("tab index out of range")
 
         if len(tabs) == 0:
             self._pPr.remove(tabs)
