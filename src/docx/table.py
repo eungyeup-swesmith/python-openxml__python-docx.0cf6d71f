@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 TableParent: TypeAlias = "Table | _Columns | _Rows"
 
 
-class Table(StoryChild):
+class Table():
     """Proxy class for a WordprocessingML ``<w:tbl>`` element."""
 
     def __init__(self, tbl: CT_Tbl, parent: t.ProvidesStoryPart):
